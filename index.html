@@ -233,7 +233,7 @@
     else c.firstChild.nodeValue = `${pad(Math.floor(s / 3600))}:${pad(Math.floor(s % 3600 / 60))}:${pad(s % 60)}`;
     lastSec = s;
   }
-  setInterval(step, 200); step();
+  setInterval(step, 200);   // first step() runs at the end, once everything below exists
   $('#soundBtn').addEventListener('click', () => { audio(); soundOn = true; keepAwake(); chime(.5); $('#soundBtn').textContent = '🔔 Sound on. Keep this page open.'; $('#soundBtn').disabled = true; });
 
   async function moment() {
@@ -337,6 +337,8 @@
     $('#sealed').hidden = false; chime(); burst(W / 2, H * .35, 160, 1.3); setTimeout(() => burst(W * .25, H * .45, 60), 400); setTimeout(() => burst(W * .75, H * .45, 60), 700);
   });
   $('#againBtn').addEventListener('click', () => { $('#fLead').textContent = 'Close your eyes and hold your wish for 11 seconds.'; openFlower(true); });
+
+  step();
 })();
 </script>
 </body>
